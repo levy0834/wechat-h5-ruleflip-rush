@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="format-detection" content="telephone=no" />
+    <title>老板说反着来</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="bg-layer" aria-hidden="true"></div>
+
+    <main class="app">
+      <section id="startScreen" class="panel start-panel">
+        <h1 class="game-title">老板说反着来</h1>
+        <p class="slogan">看指令点按钮，老板会突然改口。你越自信，死得越快。</p>
+
+        <div class="rules-box">
+          <p>玩法 3 秒懂：</p>
+          <p>1. 按指令操作红蓝按钮</p>
+          <p>2. 听到“反着来”就全部反逻辑</p>
+          <p>3. 错一次或超时，直接下班</p>
+        </div>
+
+        <button id="startBtn" class="btn btn-main">马上开工</button>
+      </section>
+
+      <section id="gameScreen" class="panel game-panel hidden">
+        <div class="hud">
+          <div class="chip">
+            <span>得分</span>
+            <strong id="scoreValue">0</strong>
+          </div>
+          <div class="chip">
+            <span>连击</span>
+            <strong id="streakValue">0</strong>
+          </div>
+          <div class="chip">
+            <span>条数</span>
+            <strong id="countValue">0</strong>
+          </div>
+        </div>
+
+        <div class="mode-row">
+          <span id="modeBadge" class="mode-badge normal">正常模式</span>
+          <span id="modeHint" class="mode-hint">距离改口 0 条</span>
+        </div>
+
+        <div class="timer-track">
+          <div id="timerBar" class="timer-bar"></div>
+        </div>
+
+        <div class="command-box">
+          <p class="command-label">老板说：</p>
+          <p id="instructionText" class="command-text">准备开工</p>
+        </div>
+
+        <p id="toast" class="toast" aria-live="polite"></p>
+
+        <div class="pad">
+          <button type="button" class="action-btn red" data-color="red">红</button>
+          <button type="button" class="action-btn blue" data-color="blue">蓝</button>
+        </div>
+
+        <p class="tip">提示：反着来状态下，所有规则都反过来。</p>
+      </section>
+
+      <section id="resultScreen" class="panel result-panel hidden">
+        <h2 class="result-title">下班结算</h2>
+
+        <div class="result-grid">
+          <p>得分：<strong id="finalScore">0</strong></p>
+          <p>完成：<strong id="finalCount">0</strong> 条</p>
+          <p>最高连击：<strong id="finalStreak">0</strong></p>
+          <p>称号：<strong id="finalTitle">实习生</strong></p>
+        </div>
+
+        <p id="failReason" class="fail-reason"></p>
+
+        <div class="share-card">
+          <p class="share-title">挑战文案</p>
+          <p id="shareText" class="share-text"></p>
+        </div>
+
+        <div class="result-actions">
+          <button id="copyBtn" class="btn btn-main">复制挑战文案</button>
+          <button id="retryBtn" class="btn btn-sub">再来一把</button>
+        </div>
+      </section>
+    </main>
+
+    <div id="flipFlash" class="flip-flash hidden" aria-hidden="true"></div>
+
+    <script src="game.js"></script>
+  </body>
+</html>
